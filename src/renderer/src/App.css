@@ -1,0 +1,1182 @@
+/* ==========================================
+   NEUMORPHIC PDF VIEWER STYLES
+   ========================================== */
+
+/* Base Variables */
+:root {
+  --neu-bg: #f0f0f0;
+  --neu-surface: #ffffff;
+  --neu-dark: #2d3748;
+  --neu-accent: #4f46e5;
+  --neu-text: #1a202c;
+  --neu-text-light: #6b7280;
+  --neu-shadow-light: #ffffff;
+  --neu-shadow-dark: #d1d5db;
+  --neu-border-radius: 20px;
+  --neu-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reset and Base */
+* {
+  box-sizing: border-box;
+}
+
+.pdf-viewer-app {
+  height: 100vh;
+  background: var(--neu-bg);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+}
+
+/* ==========================================
+   NEUMORPHIC COMPONENTS
+   ========================================== */
+
+/* Neumorphic Surface */
+.neu-surface {
+  background: var(--neu-surface);
+  border-radius: var(--neu-border-radius);
+  box-shadow:
+    8px 8px 16px var(--neu-shadow-dark),
+    -8px -8px 16px var(--neu-shadow-light);
+}
+
+.neu-surface-inset {
+  background: var(--neu-bg);
+  border-radius: var(--neu-border-radius);
+  box-shadow:
+    inset 8px 8px 16px var(--neu-shadow-dark),
+    inset -8px -8px 16px var(--neu-shadow-light);
+}
+
+/* Neumorphic Button */
+.neu-btn {
+  background: var(--neu-bg);
+  border: none;
+  border-radius: 12px;
+  padding: 12px;
+  cursor: pointer;
+  transition: var(--neu-transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    6px 6px 12px var(--neu-shadow-dark),
+    -6px -6px 12px var(--neu-shadow-light);
+}
+
+.neu-btn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    8px 8px 16px var(--neu-shadow-dark),
+    -8px -8px 16px var(--neu-shadow-light);
+}
+
+.neu-btn:active {
+  transform: translateY(0);
+  box-shadow:
+    inset 4px 4px 8px var(--neu-shadow-dark),
+    inset -4px -4px 8px var(--neu-shadow-light);
+}
+
+.neu-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.neu-btn:disabled:hover {
+  transform: none;
+  box-shadow:
+    6px 6px 12px var(--neu-shadow-dark),
+    -6px -6px 12px var(--neu-shadow-light);
+}
+
+/* ==========================================
+   LAYOUT COMPONENTS
+   ========================================== */
+
+/* Sidebar */
+.neu-sidebar {
+  width: 80px;
+  background: var(--neu-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 0;
+  gap: 16px;
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 10;
+}
+
+.neu-sidebar-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--neu-transition);
+  color: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+}
+
+.neu-sidebar-icon:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  transform: scale(1.1);
+  box-shadow: 0 8px 25px rgba(79, 70, 229, 0.3);
+}
+
+.neu-sidebar-icon.active {
+  background: var(--neu-accent);
+  color: #ffffff;
+  box-shadow: 0 8px 25px rgba(79, 70, 229, 0.4);
+}
+
+.neu-sidebar-icon:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.neu-sidebar-icon:disabled:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.7);
+  transform: none;
+  box-shadow: none;
+}
+
+/* Tooltip */
+.neu-tooltip {
+  position: absolute;
+  left: 70px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--neu-dark);
+  color: #ffffff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--neu-transition);
+  z-index: 1000;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.neu-tooltip::before {
+  content: '';
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 6px solid transparent;
+  border-right-color: var(--neu-dark);
+}
+
+.neu-sidebar-icon:hover .neu-tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Top Bar */
+.neu-topbar {
+  height: 70px;
+  background: var(--neu-surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  border-bottom: 1px solid var(--neu-shadow-dark);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.neu-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.neu-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.neu-file-icon {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+
+.neu-file-info h1 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--neu-text);
+  margin: 0;
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.neu-file-info p {
+  font-size: 12px;
+  color: var(--neu-text-light);
+  margin: 2px 0 0 0;
+}
+
+.neu-zoom-badge {
+  background: var(--neu-bg);
+  color: var(--neu-text);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow:
+    inset 3px 3px 6px var(--neu-shadow-dark),
+    inset -3px -3px 6px var(--neu-shadow-light);
+}
+
+/* PDF Viewer Container */
+.neu-pdf-container {
+  flex: 1;
+  padding: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.neu-pdf-frame {
+  width: 100%;
+  max-width: 1000px;
+  height: 100%;
+  background: var(--neu-surface);
+  border-radius: var(--neu-border-radius);
+  overflow: hidden;
+  box-shadow:
+    20px 20px 40px var(--neu-shadow-dark),
+    -20px -20px 40px var(--neu-shadow-light);
+  transition: var(--neu-transition);
+  position: relative;
+  margin: 0 auto;
+}
+
+.neu-pdf-frame:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    25px 25px 50px var(--neu-shadow-dark),
+    -25px -25px 50px var(--neu-shadow-light);
+}
+
+.neu-pdf-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: var(--neu-border-radius);
+  background: white;
+  transition: transform 0.3s ease;
+  transform-origin: center top;
+  display: block;
+  min-height: 500px;
+}
+
+/* Responsive PDF iframe scaling */
+@media (max-width: 1200px) {
+  .neu-pdf-frame {
+    max-width: 900px;
+  }
+}
+
+@media (max-width: 992px) {
+  .neu-pdf-frame {
+    max-width: 100%;
+  }
+
+  .neu-pdf-iframe {
+    min-height: 450px;
+  }
+}
+
+@media (max-width: 768px) {
+  .neu-pdf-frame {
+    box-shadow:
+      15px 15px 30px var(--neu-shadow-dark),
+      -15px -15px 30px var(--neu-shadow-light);
+  }
+
+  .neu-pdf-frame:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      18px 18px 35px var(--neu-shadow-dark),
+      -18px -18px 35px var(--neu-shadow-light);
+  }
+
+  .neu-pdf-iframe {
+    min-height: 400px;
+  }
+}
+
+@media (max-width: 480px) {
+  .neu-pdf-frame {
+    border-radius: 12px;
+    box-shadow:
+      10px 10px 20px var(--neu-shadow-dark),
+      -10px -10px 20px var(--neu-shadow-light);
+  }
+
+  .neu-pdf-frame:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      12px 12px 24px var(--neu-shadow-dark),
+      -12px -12px 24px var(--neu-shadow-light);
+  }
+
+  .neu-pdf-iframe {
+    min-height: 300px;
+    border-radius: 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .neu-pdf-iframe {
+    min-height: 250px;
+    border-radius: 8px;
+  }
+
+  .neu-pdf-frame {
+    border-radius: 10px;
+  }
+}
+
+/* Floating Navigation */
+.neu-floating-nav {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--neu-surface);
+  padding: 12px 24px;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow:
+    15px 15px 30px var(--neu-shadow-dark),
+    -15px -15px 30px var(--neu-shadow-light);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  max-width: 90%;
+  z-index: 100;
+}
+
+.neu-nav-btn {
+  width: 40px;
+  height: 40px;
+  background: var(--neu-bg);
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--neu-transition);
+  color: var(--neu-text-light);
+  box-shadow:
+    4px 4px 8px var(--neu-shadow-dark),
+    -4px -4px 8px var(--neu-shadow-light);
+}
+
+.neu-nav-btn:hover {
+  color: var(--neu-accent);
+  background: var(--neu-surface);
+  transform: scale(1.1);
+  box-shadow:
+    6px 6px 12px var(--neu-shadow-dark),
+    -6px -6px 12px var(--neu-shadow-light);
+}
+
+.neu-nav-btn:active {
+  transform: scale(0.95);
+  box-shadow:
+    inset 2px 2px 4px var(--neu-shadow-dark),
+    inset -2px -2px 4px var(--neu-shadow-light);
+}
+
+.neu-page-info {
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--neu-text);
+  white-space: nowrap;
+}
+
+/* ==========================================
+   STATES STYLING
+   ========================================== */
+
+/* Welcome State */
+.neu-welcome {
+  text-align: center;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.neu-welcome-icon {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 32px;
+  background: linear-gradient(135deg, #ddd6fe, #c4b5fd);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    15px 15px 30px var(--neu-shadow-dark),
+    -15px -15px 30px var(--neu-shadow-light);
+}
+
+.neu-welcome h2 {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--neu-text);
+  margin: 0 0 16px 0;
+}
+
+.neu-welcome p {
+  font-size: 16px;
+  color: var(--neu-text-light);
+  line-height: 1.6;
+  margin: 0 0 32px 0;
+}
+
+.neu-cta-button {
+  background: var(--neu-accent);
+  color: #ffffff;
+  border: none;
+  padding: 16px 32px;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--neu-transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow:
+    10px 10px 20px var(--neu-shadow-dark),
+    -10px -10px 20px var(--neu-shadow-light);
+}
+
+.neu-cta-button:hover {
+  background: #4338ca;
+  transform: translateY(-3px);
+  box-shadow:
+    15px 15px 30px var(--neu-shadow-dark),
+    -15px -15px 30px var(--neu-shadow-light);
+}
+
+.neu-cta-button:active {
+  transform: translateY(-1px);
+}
+
+.neu-features {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.neu-feature {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--neu-text-light);
+}
+
+.neu-feature-dot {
+  width: 8px;
+  height: 8px;
+  background: #10b981;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Loading State */
+.neu-loading {
+  text-align: center;
+}
+
+.neu-spinner {
+  width: 60px;
+  height: 60px;
+  border: 4px solid var(--neu-shadow-dark);
+  border-top: 4px solid var(--neu-accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 24px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.neu-loading h3 {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--neu-text);
+  margin: 0 0 8px 0;
+}
+
+.neu-loading p {
+  font-size: 16px;
+  color: var(--neu-text-light);
+  margin: 0;
+}
+
+/* Error State */
+.neu-error {
+  text-align: center;
+  max-width: 400px;
+}
+
+.neu-error-icon {
+  width: 80px;
+  height: 80px;
+  background: #fef2f2;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  box-shadow:
+    10px 10px 20px var(--neu-shadow-dark),
+    -10px -10px 20px var(--neu-shadow-light);
+}
+
+.neu-error h3 {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--neu-text);
+  margin: 0 0 8px 0;
+}
+
+.neu-error p {
+  font-size: 16px;
+  color: var(--neu-text-light);
+  margin: 0 0 24px 0;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+
+/* Base responsive behavior */
+.pdf-viewer-app {
+  transition: all 0.3s ease;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* Extra large screens - expanded layout */
+@media (min-width: 1400px) {
+  .neu-sidebar {
+    width: 90px;
+  }
+
+  .neu-topbar-left h1 {
+    font-size: 22px;
+  }
+
+  .neu-pdf-container {
+    padding: 25px;
+  }
+
+  .neu-floating-nav {
+    padding: 12px 20px;
+    gap: 12px;
+  }
+}
+
+/* Large screens - full sidebar */
+@media (min-width: 1200px) and (max-width: 1399px) {
+  .neu-sidebar {
+    width: 80px;
+  }
+
+  .neu-topbar-left h1 {
+    font-size: 20px;
+  }
+
+  .neu-pdf-container {
+    padding: 20px;
+  }
+}
+
+/* Medium screens - standard layout */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .neu-sidebar {
+    width: 75px;
+  }
+
+  .neu-topbar {
+    padding: 12px 20px;
+  }
+
+  .neu-topbar-left h1 {
+    font-size: 18px;
+  }
+
+  .neu-pdf-container {
+    padding: 18px;
+  }
+}
+
+/* Tablet landscape - compact layout */
+@media (min-width: 769px) and (max-width: 991px) {
+  .neu-sidebar {
+    width: 70px;
+  }
+
+  .neu-sidebar-icon {
+    width: 45px;
+    height: 45px;
+  }
+
+  .neu-topbar {
+    padding: 12px 18px;
+  }
+
+  .neu-topbar-left h1 {
+    font-size: 17px;
+  }
+
+  .neu-pdf-container {
+    padding: 15px;
+  }
+}
+
+/* Tablet portrait and small screens - collapsed sidebar */
+@media (max-width: 768px) {
+  .neu-sidebar {
+    width: 60px;
+    padding: 16px 0;
+    transition: width 0.3s ease;
+  }
+
+  .neu-sidebar-icon {
+    width: 40px;
+    height: 40px;
+    margin: 6px auto;
+  }
+
+  .neu-sidebar-icon .neu-tooltip {
+    display: none;
+  }
+
+  .neu-topbar {
+    padding: 10px 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-height: 60px;
+  }
+
+  .neu-topbar-left {
+    flex: 1;
+    min-width: 180px;
+  }
+
+  .neu-topbar-left h1 {
+    font-size: 16px;
+    margin-bottom: 2px;
+  }
+
+  .neu-topbar-left p {
+    font-size: 11px;
+  }
+
+  .neu-topbar-right {
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .neu-zoom-badge {
+    font-size: 11px;
+    padding: 4px 8px;
+  }
+
+  .neu-pdf-container {
+    padding: 12px;
+  }
+
+  .neu-pdf-iframe {
+    border-radius: 8px;
+  }
+
+  .neu-floating-nav {
+    bottom: 16px;
+    left: 70px;
+    right: 16px;
+    padding: 8px 12px;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .neu-nav-btn {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+
+  .neu-page-info {
+    font-size: 12px;
+    padding: 6px 10px;
+    white-space: nowrap;
+  }
+
+  /* Welcome screen adjustments */
+  .neu-welcome {
+    padding: 30px 20px;
+    text-align: center;
+  }
+
+  .neu-welcome h2 {
+    font-size: 20px;
+  }
+
+  .neu-welcome p {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .neu-features {
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+  }
+}
+
+/* Mobile landscape and small tablets */
+@media (max-width: 600px) {
+  .neu-sidebar {
+    width: 55px;
+  }
+
+  .neu-sidebar-icon {
+    width: 38px;
+    height: 38px;
+    margin: 5px auto;
+  }
+
+  .neu-sidebar-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .neu-topbar {
+    padding: 8px 14px;
+    min-height: 55px;
+  }
+
+  .neu-topbar-left {
+    min-width: 160px;
+  }
+
+  .neu-topbar-left h1 {
+    font-size: 15px;
+  }
+
+  .neu-topbar-right {
+    gap: 6px;
+  }
+
+  .neu-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .neu-btn svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .neu-pdf-container {
+    padding: 10px;
+  }
+
+  .neu-floating-nav {
+    left: 65px;
+    right: 14px;
+    bottom: 14px;
+    padding: 6px 10px;
+    gap: 6px;
+  }
+
+  .neu-nav-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .neu-nav-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* Mobile portrait - ultra-compact layout */
+@media (max-width: 480px) {
+  .neu-sidebar {
+    width: 50px;
+  }
+
+  .neu-sidebar-icon {
+    width: 36px;
+    height: 36px;
+    margin: 4px auto;
+  }
+
+  .neu-sidebar-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .neu-topbar {
+    padding: 8px 12px;
+    min-height: 50px;
+  }
+
+  .neu-topbar-left {
+    min-width: 140px;
+  }
+
+  .neu-topbar-left h1 {
+    font-size: 14px;
+  }
+
+  .neu-topbar-left p {
+    font-size: 10px;
+  }
+
+  .neu-topbar-right {
+    gap: 5px;
+  }
+
+  .neu-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .neu-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .neu-zoom-badge {
+    font-size: 10px;
+    padding: 3px 6px;
+  }
+
+  .neu-pdf-container {
+    padding: 8px;
+  }
+
+  .neu-floating-nav {
+    padding: 6px 8px;
+    gap: 5px;
+    bottom: 12px;
+    left: 58px;
+    right: 12px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .neu-floating-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .neu-nav-btn {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+  }
+
+  .neu-nav-btn svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .neu-page-info {
+    font-size: 11px;
+    padding: 4px 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Welcome screen adjustments */
+  .neu-welcome {
+    padding: 20px 15px;
+  }
+
+  .neu-welcome-icon svg {
+    width: 40px;
+    height: 40px;
+  }
+
+  .neu-welcome h2 {
+    font-size: 18px;
+  }
+
+  .neu-welcome p {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .neu-cta-button {
+    padding: 12px 20px;
+    font-size: 14px;
+  }
+
+  .neu-cta-button svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* Very small screens - minimal layout */
+@media (max-width: 360px) {
+  .neu-sidebar {
+    width: 45px;
+  }
+
+  .neu-sidebar-icon {
+    width: 32px;
+    height: 32px;
+    margin: 3px auto;
+  }
+
+  .neu-sidebar-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .neu-topbar {
+    padding: 6px 10px;
+    min-height: 45px;
+  }
+
+  .neu-topbar-left h1 {
+    font-size: 12px;
+  }
+
+  .neu-topbar-left p {
+    font-size: 9px;
+  }
+
+  .neu-btn {
+    width: 28px;
+    height: 28px;
+  }
+
+  .neu-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .neu-pdf-container {
+    padding: 6px;
+  }
+
+  .neu-floating-nav {
+    left: 53px;
+    right: 10px;
+    bottom: 10px;
+    padding: 5px 6px;
+    gap: 4px;
+  }
+
+  .neu-nav-btn {
+    width: 28px;
+    height: 28px;
+  }
+
+  .neu-nav-btn svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  .neu-page-info {
+    font-size: 10px;
+    padding: 3px 5px;
+  }
+
+  .neu-welcome h2 {
+    font-size: 16px;
+  }
+
+  .neu-welcome p {
+    font-size: 12px;
+  }
+}
+
+/* PDF iframe responsive scaling */
+.neu-pdf-iframe {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.3s ease;
+  transform-origin: center top;
+}
+
+/* Ensure content fits within viewport */
+@media (max-height: 600px) {
+  .neu-pdf-container {
+    padding-top: 8px;
+    padding-bottom: 60px; /* Space for floating nav */
+  }
+
+  .neu-floating-nav {
+    bottom: 8px;
+  }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .neu-pdf-iframe {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+}
+
+/* Smooth transitions for all responsive elements */
+.neu-sidebar,
+.neu-topbar,
+.neu-topbar-left,
+.neu-topbar-right,
+.neu-pdf-container,
+.neu-floating-nav,
+.neu-nav-btn,
+.neu-sidebar-icon {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Viewport height adjustments for different screen sizes */
+@media (max-height: 600px) {
+  .neu-pdf-container {
+    padding-top: 8px;
+    padding-bottom: 70px; /* More space for floating nav */
+  }
+
+  .neu-floating-nav {
+    bottom: 12px;
+  }
+
+  .neu-pdf-iframe {
+    min-height: 200px;
+  }
+}
+
+@media (max-height: 500px) {
+  .neu-topbar {
+    padding: 6px 12px;
+    min-height: 40px;
+  }
+
+  .neu-pdf-container {
+    padding: 6px;
+    padding-bottom: 60px;
+  }
+
+  .neu-floating-nav {
+    bottom: 8px;
+    padding: 6px 12px;
+  }
+
+  .neu-pdf-iframe {
+    min-height: 150px;
+  }
+}
+
+/* Landscape orientation adjustments */
+@media screen and (orientation: landscape) and (max-height: 500px) {
+  .neu-sidebar {
+    width: 45px;
+  }
+
+  .neu-sidebar-icon {
+    width: 32px;
+    height: 32px;
+    margin: 3px auto;
+  }
+
+  .neu-topbar {
+    padding: 5px 10px;
+    min-height: 35px;
+  }
+
+  .neu-pdf-container {
+    padding: 5px;
+    padding-bottom: 50px;
+  }
+}
+
+/* Container queries support where available */
+@supports (container-type: inline-size) {
+  .pdf-viewer-app {
+    container-type: inline-size;
+  }
+
+  @container (max-width: 768px) {
+    .neu-sidebar {
+      width: 60px;
+    }
+  }
+
+  @container (max-width: 480px) {
+    .neu-sidebar {
+      width: 50px;
+    }
+  }
+}
+
+/* ==========================================
+   DRAG AND DROP
+   ========================================== */
+
+.neu-drag-over {
+  border: 3px dashed var(--neu-accent);
+  background: rgba(79, 70, 229, 0.05);
+}
+
+.neu-drag-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(79, 70, 229, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--neu-accent);
+  z-index: 1000;
+  backdrop-filter: blur(5px);
+}
